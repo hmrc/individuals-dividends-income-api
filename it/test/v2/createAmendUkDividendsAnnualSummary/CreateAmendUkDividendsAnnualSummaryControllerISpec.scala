@@ -58,6 +58,8 @@ class CreateAmendUkDividendsAnnualSummaryControllerISpec extends IntegrationBase
         val response: WSResponse = await(mtdRequest.put(requestJson))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
       }
 
       "a valid request is made for a Tax Year Specific tax year" in new TysIfsTest {
@@ -74,6 +76,8 @@ class CreateAmendUkDividendsAnnualSummaryControllerISpec extends IntegrationBase
         val response: WSResponse = await(mtdRequest.put(requestJson))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
       }
     }
 
@@ -98,6 +102,8 @@ class CreateAmendUkDividendsAnnualSummaryControllerISpec extends IntegrationBase
             val response: WSResponse = await(mtdRequest.put(requestBody))
             response.json shouldBe Json.toJson(expectedError)
             response.status shouldBe expectedStatus
+            response.header("X-CorrelationId").nonEmpty shouldBe true
+            response.header("Content-Type") shouldBe Some("application/json")
           }
         }
 
@@ -128,6 +134,7 @@ class CreateAmendUkDividendsAnnualSummaryControllerISpec extends IntegrationBase
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedError)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
