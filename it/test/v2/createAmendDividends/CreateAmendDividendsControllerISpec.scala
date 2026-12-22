@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -183,6 +183,8 @@ class CreateAmendDividendsControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
       }
 
       "any valid request is made without foreignTaxCreditRelief fields" in new NonTysTest {
@@ -193,6 +195,8 @@ class CreateAmendDividendsControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().put(minimumFieldsRequestBody))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
       }
 
       "any valid request is made (TYS)" in new TysTest {
@@ -203,6 +207,8 @@ class CreateAmendDividendsControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().put(requestBodyJson))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
       }
 
       "any valid request is made (TYS) without foreignTaxCreditRelief fields" in new NonTysTest {
@@ -213,6 +219,8 @@ class CreateAmendDividendsControllerISpec extends IntegrationBaseSpec {
         val response: WSResponse = await(request().put(minimumFieldsRequestBody))
         response.status shouldBe OK
         response.body shouldBe ""
+        response.header("X-CorrelationId").nonEmpty shouldBe true
+        response.header("Content-Type") shouldBe None
       }
     }
 
@@ -336,6 +344,8 @@ class CreateAmendDividendsControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBody))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
+            response.header("Content-Type") shouldBe Some("application/json")
           }
         }
 
@@ -363,6 +373,8 @@ class CreateAmendDividendsControllerISpec extends IntegrationBaseSpec {
             val response: WSResponse = await(request().put(requestBodyJson))
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
+            response.header("X-CorrelationId").nonEmpty shouldBe true
+            response.header("Content-Type") shouldBe Some("application/json")
           }
         }
 

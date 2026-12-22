@@ -43,6 +43,7 @@ class RetrieveUkDividendsAnnualIncomeSummaryControllerISpec extends IntegrationB
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
       "any valid request is made with a Tax Year Specific year" in new TysIfsTest {
@@ -57,6 +58,7 @@ class RetrieveUkDividendsAnnualIncomeSummaryControllerISpec extends IntegrationB
         response.status shouldBe OK
         response.json shouldBe mtdResponse
         response.header("Content-Type") shouldBe Some("application/json")
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
 
     }
@@ -80,6 +82,7 @@ class RetrieveUkDividendsAnnualIncomeSummaryControllerISpec extends IntegrationB
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -107,6 +110,7 @@ class RetrieveUkDividendsAnnualIncomeSummaryControllerISpec extends IntegrationB
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 

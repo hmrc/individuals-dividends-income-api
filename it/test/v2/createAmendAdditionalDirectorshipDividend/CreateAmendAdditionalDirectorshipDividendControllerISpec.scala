@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 HM Revenue & Customs
+ * Copyright 2026 HM Revenue & Customs
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -47,6 +47,8 @@ class CreateAmendAdditionalDirectorshipDividendControllerISpec extends Integrati
         val response: WSResponse = await(request().put(validFullRequestBodyJson))
         response.status shouldBe NO_CONTENT
         response.body shouldBe ""
+        response.header("Content-Type") shouldBe None
+        response.header("X-CorrelationId").nonEmpty shouldBe true
       }
     }
 
@@ -95,6 +97,7 @@ class CreateAmendAdditionalDirectorshipDividendControllerISpec extends Integrati
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBodyJson)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
@@ -180,6 +183,7 @@ class CreateAmendAdditionalDirectorshipDividendControllerISpec extends Integrati
             response.status shouldBe expectedStatus
             response.json shouldBe Json.toJson(expectedBody)
             response.header("Content-Type") shouldBe Some("application/json")
+            response.header("X-CorrelationId").nonEmpty shouldBe true
           }
         }
 
