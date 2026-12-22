@@ -176,7 +176,7 @@ class AuthorisedControllerSpec extends ControllerBaseSpec with MockAppConfig wit
     }
   }
 
-  trait Test extends MockEnrolmentsAuthService with MockMtdIdLookupService with MockIdGenerator {
+  trait Test extends MockIdGenerator {
     val correlationId: String = "test-correlation-id"
 
     MockedIdGenerator.generateCorrelationId.returns(correlationId).anyNumberOfTimes()
