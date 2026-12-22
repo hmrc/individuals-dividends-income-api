@@ -21,8 +21,8 @@ import api.controllers.RequestContext.CorrelationIdKey
 import api.controllers.ResultHeaders.withStandardApiHeaders
 import api.models.errors.{InvalidAcceptHeaderError, UnsupportedVersionError}
 import api.utils.IdGenerator
-import play.api.http.{DefaultHttpRequestHandler, HttpConfiguration, HttpErrorHandler, HttpFilters}
-import play.api.mvc.{Action, AnyContent, DefaultActionBuilder, Handler, RequestHeader, Results}
+import play.api.http.{*
+import play.api.mvc.*
 import play.api.routing.Router
 import play.core.DefaultWebCommands
 

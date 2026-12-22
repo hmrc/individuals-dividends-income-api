@@ -129,6 +129,7 @@ class ErrorHandlerSpec extends UnitSpec with GuiceOneAppPerSuite with MockIdGene
     "return 401 with error body" when {
       "AuthorisationException thrown" in new Test {
         val result: Future[Result] = handler.onServerError(requestHeader, new InsufficientEnrolments("test") with NoStackTrace)
+        // TODO This really should be FORBIDDEN (403), but would need to be changed across all the APIs at once (if at all).
         status(result) shouldBe UNAUTHORIZED
         header("X-CorrelationId", result) shouldBe Some(correlationId)
         contentAsJson(result) shouldBe ClientOrAgentNotAuthorisedError.asJson
