@@ -137,5 +137,4 @@ class ErrorHandler @Inject() (
 
     Future.successful(Status(errorCode.httpStatus)(errorCode.asJson).withStandardApiHeaders(correlationId))
   }
-
 }
